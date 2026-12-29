@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cedar_wire_publishing",
+      "front_man": "cedar_wire_desk",
+      "aliases": [
+        "cedar_wire_publishing",
+        "cedar_wire_desk"
+      ],
+      "url": "cedar_wire_publishing"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

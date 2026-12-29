@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "cueclear_desk",
+  "front_man": "cueclear_supervisor",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}
