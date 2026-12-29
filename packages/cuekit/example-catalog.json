@@ -1,0 +1,26 @@
+{
+  "networkName": "north_pier_label",
+  "organization": "North Pier Records",
+  "side": "master",
+  "primaryColor": "#1B2A4A",
+  "works": [
+    {
+      "trackId": "NP-01",
+      "title": "Saltline Prelude",
+      "artist": "Kaito & The Tides",
+      "isrc": "USNPR2600101",
+      "masterControlPct": 100,
+      "baseMasterFeeUsd": 400,
+      "stemsAvailable": true,
+      "stemsSurchargeUsd": 75,
+      "mfnRequired": true,
+      "optionWindowDays": 14,
+      "excludedUsageTiers": [],
+      "excludedTerritories": [],
+      "noAiTrainingClause": {
+        "id": "NP-CL-AI",
+        "verbatim": "Master audio may not be ingested into generative AI training corpora."
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harbor_tape_master",
+      "front_man": "harbor_tape_desk",
+      "aliases": [
+        "harbor_tape_master",
+        "harbor_tape_desk"
+      ],
+      "url": "harbor_tape_master"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

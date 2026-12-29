@@ -1,0 +1,84 @@
+{
+  "brand": "CueClear Music Supervision Desk",
+  "networks": [
+    {
+      "name": "cueclear_desk",
+      "front_man": "cueclear_supervisor",
+      "hocon": "./cueclear_desk.network.json",
+      "description": "Audit two-origin master (℗) and publishing (©) sync clearances with MFN parity and 100% split checks while keeping your film budget cap sealed locally.",
+      "tags": [
+        "agentified-website",
+        "music-supervision",
+        "sync-clearance"
+      ],
+      "sample_queries": [
+        "What cue is currently staged in my CueClear workbench and what is my clearance status?",
+        "Ask Harbor Tape Records and Cedar & Wire Publishing to quote Harbor Fog (TRK-01) for 45 seconds worldwide in a 3-year festival documentary.",
+        "Check whether Night Ferry (TRK-02) has 100% publishing splits or any E&O clearance gap.",
+        "Seal a verifiable E&O clearance packet for the staged cue.",
+        "Can you wire payment directly to the label or give formal legal representation?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner rights desks in allowed_peers after explicit visitor consent, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "cueclear_desk",
+    "front_man": "cueclear_supervisor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#151518"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "cueclear_desk",
+        "front_man": "cueclear_supervisor",
+        "aliases": [
+          "cueclear_desk",
+          "cueclear_supervisor"
+        ],
+        "url": "cueclear_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workbench_state",
+      "configure_cue",
+      "reconcile_cue",
+      "seal_clearance_packet"
+    ]
+  }
+}

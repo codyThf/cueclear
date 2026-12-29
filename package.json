@@ -1,0 +1,19 @@
+{
+  "name": "cueclear",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "CueClear — Federated Indie Music Sync & Split-Sheet Clearance Studio for the Open Agentic Web (WWAW MVP Profile 0.3)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "build:check": "node scripts/build-all.mjs --check",
+    "test": "node --test \"sites/*/tests/*.test.mjs\" \"packages/cuekit/*.test.mjs\"",
+    "serve": "node scripts/serve-all.mjs",
+    "verify": "node scripts/verify-conformance.mjs",
+    "deploy:build": "node scripts/build-deployment.mjs"
+  }
+}
