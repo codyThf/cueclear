@@ -1,0 +1,81 @@
+{
+  "brand": "Cedar & Wire Publishing Sync Desk",
+  "networks": [
+    {
+      "name": "cedar_wire_publishing",
+      "front_man": "cedar_wire_desk",
+      "hocon": "./cedar_wire_publishing.network.json",
+      "description": "Inspect Cedar & Wire Publishing musical composition (©) split sheets, verify 100% control and MFN parity fees, check songwriter exclusion clauses, and place a 14-day demo sync option hold.",
+      "tags": [
+        "agentified-website",
+        "music-publishing",
+        "split-sheets"
+      ],
+      "sample_queries": [
+        "Which compositions have 100% controlled splits and which have an unrepresented co-writer?",
+        "Quote Harbor Fog (TRK-01) for a 45-second worldwide festival documentary for 3 years.",
+        "Can Static Over Kowloon be synced in a paid commercial brand advertisement?",
+        "Place a 14-day sync option hold on Harbor Fog for Northlight Pictures (clearances@northlight.example)."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents, page-local actions, and cross-origin bridge actions shared with authorized callers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "cedar_wire_publishing",
+    "front_man": "cedar_wire_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#183A30"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "cedar_wire_publishing",
+        "front_man": "cedar_wire_desk",
+        "aliases": [
+          "cedar_wire_publishing",
+          "cedar_wire_desk"
+        ],
+        "url": "cedar_wire_publishing"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_composition_catalog",
+      "quote_sync_license",
+      "prepare_sync_option",
+      "reserve_local_sync_option",
+      "hold_sync_option"
+    ]
+  }
+}

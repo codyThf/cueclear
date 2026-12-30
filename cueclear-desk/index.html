@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CueClear Desk — Federated Music Sync &amp; Split-Sheet Clearance Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <nav class="island-nav" aria-label="CueClear Studio navigation">
+    <a class="island-brand" href="#top">
+      <span class="tape-dot" aria-hidden="true"></span>
+      <span>CueClear Desk</span>
+    </a>
+    <div class="island-links">
+      <a href="#workbench">Zero-Key Studio</a>
+      <a href="#reconcile">MFN &amp; Splits</a>
+      <a href="#assistant">Multi-Agent Desk</a>
+    </div>
+    <span class="origin-pill">3-Origin Federation · MVP 0.3</span>
+  </nav>
+
+  <main id="top" class="studio-wrap">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Open Agentic Web · Music Supervision Workbench</span>
+        <h1>Clear Master &amp; Publishing Without Leaking Your Budget.</h1>
+        <p class="lead">Clearing one song cue for an indie film, podcast, or game means negotiating across two separate copyright silos — Record Label (℗) and Music Publisher (©). CueClear queries both origins after explicit Consent Cards, enforces deterministic MFN &amp; 100% split-sheet math in code, keeps your budget cap sealed locally in <code>sly_data</code>, and seals ECDSA P-256 E&amp;O Clearance Packets.</p>
+        <div class="hero-actions">
+          <button id="hero-demo-btn" class="pill-cta vermilion" type="button">
+            <span>Run 10-Second Two-Origin Demo (No API Key)</span>
+            <span class="orb" aria-hidden="true">↗</span>
+          </button>
+          <a class="pill-cta ghost" href="#assistant">
+            <span>Open Live Mozilla Otari / BYOK Agent</span>
+            <span class="orb" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">3 Independent HTTPS Trust Boundaries</p>
+          <div class="topology-list">
+            <div class="topo-row">
+              <div>
+                <strong>Origin A · CueClear Desk (This Tab)</strong>
+                <span>Private Vault (sly_data), MFN Engine &amp; ECDSA P-256 Sealer</span>
+              </div>
+              <span class="topo-link">HUB</span>
+            </div>
+            <div class="topo-row">
+              <div>
+                <strong>Origin B · Harbor Tape Records (℗)</strong>
+                <span>Master Recording Catalog, Stems &amp; Origin Hold Window</span>
+              </div>
+              <a id="link-harbortape" class="topo-link" href="https://codythf-harbortape.netlify.app/" target="_blank" rel="noopener">Open ℗ Peer ↗</a>
+            </div>
+            <div class="topo-row">
+              <div>
+                <strong>Origin C · Cedar &amp; Wire Publishing (©)</strong>
+                <span>ISWC Split Sheets, MFN Charter &amp; Origin Sync Window</span>
+              </div>
+              <a id="link-cedarwire" class="topo-link" href="https://codythf-cedarwire.netlify.app/" target="_blank" rel="noopener">Open © Peer ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workbench" class="bento-top">
+      <div class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">Step 1 · Select Cue &amp; Audition Slice</p>
+          <h2>Curated 4-Scenario Clearance Deck</h2>
+          <div id="track-selector-list" class="track-grid"></div>
+
+          <div class="deck-strip">
+            <button id="btn-play-preview" class="deck-btn" type="button">▶ Audition Synth Motif</button>
+            <div id="waveform-bars" class="waveform" aria-label="Procedural cue slice waveform"></div>
+          </div>
+
+          <div class="param-grid">
+            <div>
+              <label class="field-label" for="cue-tier">Usage Tier</label>
+              <select id="cue-tier">
+                <option value="festival_doc">Festival &amp; Doc</option>
+                <option value="indie_film">Indie Feature</option>
+                <option value="podcast_series">Podcast Series</option>
+                <option value="indie_game">Indie Game</option>
+                <option value="commercial_ad">Commercial Ad</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="cue-duration">Cue Slice</label>
+              <select id="cue-duration">
+                <option value="15">15 seconds</option>
+                <option value="30">30 seconds</option>
+                <option value="45" selected>45 seconds</option>
+                <option value="60">60 seconds</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="cue-territory">Territory</label>
+              <select id="cue-territory">
+                <option value="worldwide">Worldwide</option>
+                <option value="north_america">North America</option>
+                <option value="eu_uk">EU + UK</option>
+                <option value="apac">Asia-Pacific</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="cue-term">Term</label>
+              <select id="cue-term">
+                <option value="2">2 Years</option>
+                <option value="3" selected>3 Years</option>
+                <option value="5">5 Years</option>
+                <option value="10">10 Years</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toggles-row">
+            <label><input type="checkbox" id="cue-stems"> Request isolated audio stems</label>
+            <label><input type="checkbox" id="cue-ai"> Request AI training rights (triggers no-AI clause)</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="bezel">
+        <div class="bezel-core">
+          <div class="vault-header">
+            <div>
+              <p class="section-kicker">Step 2 · Browser-Local Privacy Boundary</p>
+              <h2 style="margin-bottom:0;">Private Production Vault</h2>
+            </div>
+            <span id="vault-cap-badge" class="seal-chip">$1,200 USD SEALED</span>
+          </div>
+
+          <div class="vault-fields">
+            <div>
+              <label class="field-label" for="vault-project">Unreleased Project Title (Never Sent)</label>
+              <input id="vault-project" type="text" maxlength="100">
+            </div>
+            <div>
+              <label class="field-label" for="vault-notes">Embargoed Script / Festival Note (Never Sent)</label>
+              <input id="vault-notes" type="text" maxlength="160">
+            </div>
+            <div>
+              <label class="field-label" for="vault-budget">Sealed Max Cue Budget Cap USD (Deny-by-Default sly_data)</label>
+              <div class="budget-row">
+                <input id="vault-budget-range" type="range" min="400" max="3000" step="50" value="1200" aria-label="Sealed budget slider">
+                <input id="vault-budget" type="number" min="100" max="20000" step="50" value="1200">
+              </div>
+            </div>
+          </div>
+
+          <div class="xray-card">
+            <div class="xray-head">
+              <strong>Outbound Egress X-Ray</strong>
+              <span id="xray-char-badge">0 / 140 chars</span>
+            </div>
+            <div id="xray-brief-text" class="xray-brief"></div>
+            <div class="redacted-chips">
+              <span>STRIPPED: Budget Cap</span>
+              <span>STRIPPED: Film Title</span>
+              <span>STRIPPED: Script Notes</span>
+              <span>STRIPPED: Producer Email</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="inline-consent-card" class="consent-banner" role="region" aria-label="Cross-origin consent card" hidden>
+      <div class="consent-kicker">Explicit Cross-Origin Consent Required Before Contact</div>
+      <h3>Allow CueClear Desk to contact <span id="consent-peer-label"></span>?</h3>
+      <p id="consent-peer-origin" class="consent-origin"></p>
+      <p id="consent-brief-preview" class="consent-payload"></p>
+      <div class="consent-actions">
+        <button id="btn-consent-allow" class="pill-cta forest" type="button">
+          <span>Allow &amp; Run Action Bridge</span>
+          <span class="orb" aria-hidden="true">✓</span>
+        </button>
+        <button id="btn-consent-decline" class="pill-cta ghost" type="button">
+          <span>Decline (Send Nothing)</span>
+          <span class="orb" aria-hidden="true">✕</span>
+        </button>
+        <span id="consent-char-count" style="font-family:var(--mono);font-size:0.75rem;color:#7C4C0B;"></span>
+      </div>
+    </div>
+
+    <section id="reconcile" class="bento-bottom">
+      <div class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">Step 3 · Deterministic Code Reconciles Both Origins</p>
+          <h2>MFN Parity, 100% Split Audit &amp; E&amp;O Sealing</h2>
+          <p id="bridge-status-line" class="bridge-status"></p>
+
+          <div id="verdict-banner" class="verdict-banner" data-verdict="CLEARED_FOR_HOLD">
+            <span id="verdict-code" class="verdict-code">CLEARED FOR HOLD</span>
+            <h3 id="verdict-headline">Cleared with MFN parity adjustment</h3>
+            <p id="verdict-recommendation"></p>
+          </div>
+
+          <div class="sides-grid">
+            <div class="side-card">
+              <div class="side-card-head">
+                <h4>℗ Master Rights</h4>
+                <span id="res-master-origin" class="side-origin"></span>
+              </div>
+              <div class="side-nums">
+                <div><small>Quoted Base</small><strong id="res-master-base">$450</strong></div>
+                <div><small>Effective (MFN)</small><strong id="res-master-eff">$500</strong></div>
+              </div>
+            </div>
+            <div class="side-card">
+              <div class="side-card-head">
+                <h4>© Composition Splits</h4>
+                <span id="res-pub-origin" class="side-origin"></span>
+              </div>
+              <div class="side-nums">
+                <div><small>Quoted 100% ©</small><strong id="res-pub-base">$500</strong></div>
+                <div><small>Effective (MFN)</small><strong id="res-pub-eff">$500</strong></div>
+              </div>
+              <div id="reconcile-split-bar" class="split-bar"></div>
+              <small id="res-pub-splits" style="font-family:var(--mono);font-size:0.72rem;color:var(--ink-muted);"></small>
+            </div>
+          </div>
+
+          <div class="total-strip">
+            <div>
+              <div style="font-family:var(--mono);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.12em;color:#C4C2CC;">Combined MFN Effective Cost</div>
+              <div id="res-budget-local" class="budget-note"></div>
+            </div>
+            <div id="res-total-effective" class="big-total">$1,000</div>
+          </div>
+
+          <div id="res-conflicts-box" class="conflict-box" hidden></div>
+          <div id="private-holds-box" class="private-holds" hidden></div>
+
+          <div class="action-bar">
+            <button id="btn-run-two-origin" class="pill-cta vermilion" type="button">
+              <span>Request Live Two-Origin Quotes</span>
+              <span class="orb" aria-hidden="true">↗</span>
+            </button>
+            <button id="btn-hold-master" class="pill-cta ghost" type="button">
+              <span>℗ Master Hold Window</span>
+              <span class="orb" aria-hidden="true">↗</span>
+            </button>
+            <button id="btn-hold-pub" class="pill-cta ghost" type="button">
+              <span>© Sync Hold Window</span>
+              <span class="orb" aria-hidden="true">↗</span>
+            </button>
+            <button id="btn-seal-packet" class="pill-cta forest" type="button">
+              <span>Seal ECDSA E&amp;O Packet</span>
+              <span class="orb" aria-hidden="true">✓</span>
+            </button>
+          </div>
+
+          <div id="sealed-packet-area" class="sealed-area" hidden>
+            <div id="packet-verify-summary" class="verify-summary" data-state="valid"></div>
+            <cueclear-receipt id="receipt-component"></cueclear-receipt>
+            <div class="action-bar" style="margin-top:12px;">
+              <button id="btn-tamper-toggle" class="pill-cta ghost" type="button">
+                <span>Simulate 1-Byte Fee Tamper ($-1)</span>
+                <span class="orb" aria-hidden="true">!</span>
+              </button>
+              <button id="btn-download-packet" class="pill-cta" type="button">
+                <span>Export Signed E&amp;O JSON</span>
+                <span class="orb" aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">Observable Cross-Origin Ledger</p>
+          <h2>Consent &amp; Bridge Trace</h2>
+          <ul id="consent-audit-log" class="audit-log"></ul>
+
+          <div class="cuekit-box">
+            <strong>Open-Source Building Block · CueKit CLI</strong>
+            <p style="margin:6px 0 0;color:var(--ink-muted);">Any indie label or songwriter collective can turn one JSON rate card into a CORS-ready, WWAW MVP 0.3 Rights Desk with 0% middleman fees:</p>
+            <code>node packages/cuekit/cuekit-build.mjs catalog.json --out ./my-desk</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">WWAW MVP Profile 0.3 · Live Multi-Agent Runtime</p>
+          <h2 id="assistant-heading">Ask CueClear Music Supervision Assistant</h2>
+          <p class="assistant-note">Runs a 2-agent Neuro SAN network (<code>cueclear_supervisor</code> + <code>clearance_packet_officer</code>) locally in your browser on Mozilla Otari (<code>alibaba/qwen3.8-flash</code>) or any BYOK provider. Partner origins are contacted only after Consent Cards, and irreversible E&amp;O sealing always confirms in a browser dialog.</p>
+          <p id="assistant-status" role="status">Connecting CueClear assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

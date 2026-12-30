@@ -1,0 +1,81 @@
+{
+  "brand": "Harbor Tape Records Master Desk",
+  "networks": [
+    {
+      "name": "harbor_tape_master",
+      "front_man": "harbor_tape_desk",
+      "hocon": "./harbor_tape_master.network.json",
+      "description": "Browse Harbor Tape Records master recordings (℗), compute deterministic master sync fees, check stems and clauses, and place a 14-day demo option hold.",
+      "tags": [
+        "agentified-website",
+        "music-rights",
+        "master-recording"
+      ],
+      "sample_queries": [
+        "Which master recordings in the Harbor Tape catalog include isolated stems?",
+        "Quote Harbor Fog (TRK-01) for a 45-second worldwide festival documentary for 3 years.",
+        "Place a 14-day option hold on Harbor Fog for Northlight Pictures (clearances@northlight.example).",
+        "Can I license Static Over Kowloon for generative AI audio model training?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents, page-local actions, and cross-origin bridge actions shared with authorized callers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harbor_tape_master",
+    "front_man": "harbor_tape_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#16233B"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harbor_tape_master",
+        "front_man": "harbor_tape_desk",
+        "aliases": [
+          "harbor_tape_master",
+          "harbor_tape_desk"
+        ],
+        "url": "harbor_tape_master"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_master_catalog",
+      "quote_master_license",
+      "prepare_master_option",
+      "reserve_local_master_option",
+      "hold_master_option"
+    ]
+  }
+}

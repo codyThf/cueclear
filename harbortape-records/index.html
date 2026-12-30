@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor Tape Records — Master Recording (℗) Rights Desk</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <nav class="island-nav" aria-label="Harbor Tape Records navigation">
+    <a class="island-brand" href="#top">
+      <span class="spindle-mark" aria-hidden="true"></span>
+      <span>Harbor Tape Records</span>
+    </a>
+    <div class="island-links">
+      <a href="#catalog">Master Catalog</a>
+      <a href="#calculator">Rate Card</a>
+      <a href="#assistant">Agent Desk</a>
+    </div>
+    <span class="origin-pill">℗ Master Rights Peer · MVP 0.3</span>
+  </nav>
+
+  <main id="top" class="page-wrap">
+    <section class="masthead">
+      <div>
+        <span class="eyebrow">Independent Label · Sound Recording (℗) Authority</span>
+        <h1>Published Master Rate Cards. Zero Middleman Cut.</h1>
+        <p class="lead">Harbor Tape Records licenses 100%-controlled independent master recordings directly to filmmakers, podcasters, and game studios. Our catalog is SHA-256 pinned and callable across origins through the Open Agentic Web Action Bridge.</p>
+      </div>
+      <div class="bezel">
+        <div class="bezel-core">
+          <div class="meta-strip">
+            <div class="meta-cell">
+              <span class="meta-label">Rights Scope</span>
+              <span class="meta-val">℗ Master Only (100%)</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Bridge Reads</span>
+              <span class="meta-val">callerOrigins: ["*"]</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Catalog SHA-256</span>
+              <span id="catalog-sha256" class="meta-val">computing…</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Hold Isolation</span>
+              <span class="meta-val">Origin Window + sly_data</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="label-grid">
+      <div id="catalog" class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">Archival Tape Press · 2026.12</p>
+          <h2>Master Recording Catalog (℗)</h2>
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Track &amp; Artist</th>
+                <th>ISRC</th>
+                <th>Base (45s)</th>
+                <th>Stems</th>
+                <th>Parity</th>
+              </tr>
+            </thead>
+            <tbody id="master-catalog-rows"></tbody>
+          </table>
+
+          <div class="facts-grid">
+            <div>
+              <strong>Label Press</strong>
+              <span id="label-address">Pier 14 Analog Press, Portland, ME</span>
+            </div>
+            <div>
+              <strong>Licensing Desk</strong>
+              <span id="label-contact">licensing@harbortape.example</span>
+            </div>
+            <div>
+              <strong>Rights Boundary</strong>
+              <span id="label-scope">Master recording (℗) rights only. Musical composition (©) must be cleared separately with the publisher.</span>
+            </div>
+            <div>
+              <strong>Option Hold Terms</strong>
+              <span id="label-option-policy">14-day no-fee option holds; demo holds stay in browser memory with zero payment taken.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="calculator" class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">Deterministic Master Quote</p>
+          <h2>Master Fee Calculator &amp; Hold</h2>
+
+          <div class="form-grid">
+            <div class="full">
+              <label class="field-label" for="quote-track">Master Track</label>
+              <select id="quote-track">
+                <option value="TRK-01">TRK-01 · Harbor Fog — Sora &amp; The Slipway</option>
+                <option value="TRK-02">TRK-02 · Night Ferry — Maren Okafor</option>
+                <option value="TRK-03">TRK-03 · Glass Pier — Velvet Meridian</option>
+                <option value="TRK-04">TRK-04 · Static Over Kowloon — Tidewater Electric</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="quote-tier">Usage Tier</label>
+              <select id="quote-tier">
+                <option value="festival_doc">Festival &amp; Documentary</option>
+                <option value="indie_film">Indie Feature / Streaming</option>
+                <option value="podcast_series">Podcast / Audio Series</option>
+                <option value="indie_game">Indie Video Game</option>
+                <option value="commercial_ad">Commercial / Brand Spot</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="quote-duration">Cue Duration</label>
+              <select id="quote-duration">
+                <option value="15">15 seconds</option>
+                <option value="30">30 seconds</option>
+                <option value="45" selected>45 seconds</option>
+                <option value="60">60 seconds</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="quote-territory">Territory</label>
+              <select id="quote-territory">
+                <option value="worldwide">Worldwide</option>
+                <option value="north_america">North America</option>
+                <option value="eu_uk">EU + UK</option>
+                <option value="apac">Asia-Pacific</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="quote-term">License Term</label>
+              <select id="quote-term">
+                <option value="2">2 Years</option>
+                <option value="3" selected>3 Years</option>
+                <option value="5">5 Years</option>
+                <option value="10">10 Years</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label><input type="checkbox" id="quote-stems"> Request isolated audio stems</label>
+            <label><input type="checkbox" id="quote-ai"> Request AI model training rights</label>
+          </div>
+
+          <div id="live-master-quote" class="quote-readout">
+            <div class="quote-top">
+              <span class="quote-label">Master Recording Fee (℗)</span>
+              <span id="quote-total-usd" class="quote-price">$450</span>
+            </div>
+            <p id="quote-meta-line" class="quote-meta"></p>
+            <div id="quote-clause-box" class="quote-clause"></div>
+          </div>
+
+          <form id="local-hold-form" class="hold-box" novalidate>
+            <h3>Place Local 14-Day Demo Hold</h3>
+            <div class="form-grid">
+              <div>
+                <label class="field-label" for="hold-entity">Production Entity</label>
+                <input id="hold-entity" type="text" placeholder="Salt & Signal Documentary LLC" maxlength="100">
+              </div>
+              <div>
+                <label class="field-label" for="hold-email">Licensing Contact Email</label>
+                <input id="hold-email" type="email" placeholder="clearances@production.example" maxlength="120">
+              </div>
+            </div>
+            <p id="hold-error" class="error-line" role="alert" hidden></p>
+            <button class="pill-cta" type="submit">
+              <span>Issue 14-Day Master Hold</span>
+              <span class="cta-orb" aria-hidden="true">↗</span>
+            </button>
+            <div id="latest-hold-receipt" class="receipt-banner" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">Open Agentic Web Runtime · 2-Agent Network</p>
+          <h2 id="assistant-heading">Ask Harbor Tape Records Master Desk</h2>
+          <p class="assistant-note">Ask about ISRCs, stems, MFN clauses, or calculate deterministic master fees. Your messages and page data go only to the LLM provider you select in settings below; irreversible option holds always ask before running.</p>
+          <p id="assistant-status" role="status">Connecting Harbor Tape Records assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

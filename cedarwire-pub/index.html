@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cedar &amp; Wire Publishing — Composition (©) &amp; Split-Sheet Ledger</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <nav class="island-nav" aria-label="Cedar & Wire Publishing navigation">
+    <a class="island-brand" href="#top">
+      <span class="folio-mark" aria-hidden="true">©</span>
+      <span>Cedar &amp; Wire Publishing</span>
+    </a>
+    <div class="island-links">
+      <a href="#splits">Split Ledger</a>
+      <a href="#quote">Sync Terms</a>
+      <a href="#assistant">Agent Desk</a>
+    </div>
+    <span class="origin-pill">© Publishing Peer · MVP 0.3</span>
+  </nav>
+
+  <main id="top" class="page-wrap">
+    <section class="hero-folio">
+      <div>
+        <span class="eyebrow">Songwriter Co-op · Musical Composition (©) Authority</span>
+        <h1>Transparent Split Sheets. Verifiable MFN Sync Terms.</h1>
+        <p class="lead">Cedar &amp; Wire Publishing administers independent musical compositions with machine-readable split sheets and explicit exclusion charters. Partial co-writer control is surfaced upfront so productions never face E&amp;O clearance surprises.</p>
+      </div>
+      <div class="bezel">
+        <div class="bezel-core">
+          <div class="meta-strip">
+            <div class="meta-cell">
+              <span class="meta-label">Rights Scope</span>
+              <span class="meta-val">© Composition Splits</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Bridge Reads</span>
+              <span class="meta-val">callerOrigins: ["*"]</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Ledger SHA-256</span>
+              <span id="pub-sha256" class="meta-val">computing…</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Parity Rule</span>
+              <span class="meta-val">Strict 100% MFN Floor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="folio-grid">
+      <div id="splits" class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">ISWC Split-Sheet Registry · 2026.12</p>
+          <h2>Published Composition Splits (©)</h2>
+          <div id="split-folio-list" class="folio-list"></div>
+
+          <div class="facts-grid">
+            <div>
+              <strong>Publishing House</strong>
+              <span id="pub-address">Suite 4B Folio House, Toronto, ON</span>
+            </div>
+            <div>
+              <strong>Sync Desk</strong>
+              <span id="pub-contact">sync@cedarwire.example</span>
+            </div>
+            <div>
+              <strong>Rights Scope</strong>
+              <span id="pub-scope">Musical composition (©) publishing rights only for represented writer shares. Master recording (℗) must be cleared separately.</span>
+            </div>
+            <div>
+              <strong>MFN &amp; Split Policy</strong>
+              <span id="pub-mfn-policy">100%-share Most-Favored-Nation parity applies with the matching master license; unrepresented co-writer shares are flagged explicitly.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="quote" class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">Deterministic Sync Quote &amp; Audit</p>
+          <h2>Composition Quote &amp; Hold</h2>
+
+          <div class="form-grid">
+            <div class="full">
+              <label class="field-label" for="sync-track">Musical Work (ISWC)</label>
+              <select id="sync-track">
+                <option value="TRK-01">TRK-01 · Harbor Fog (100% Controlled)</option>
+                <option value="TRK-02">TRK-02 · Night Ferry (70% Controlled · 30% Gap)</option>
+                <option value="TRK-03">TRK-03 · Glass Pier (100% Controlled)</option>
+                <option value="TRK-04">TRK-04 · Static Over Kowloon (No Commercial Ad)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="sync-tier">Usage Tier</label>
+              <select id="sync-tier">
+                <option value="festival_doc">Festival &amp; Documentary</option>
+                <option value="indie_film">Indie Feature / Streaming</option>
+                <option value="podcast_series">Podcast / Audio Series</option>
+                <option value="indie_game">Indie Video Game</option>
+                <option value="commercial_ad">Commercial / Brand Spot</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="sync-duration">Cue Duration</label>
+              <select id="sync-duration">
+                <option value="15">15 seconds</option>
+                <option value="30">30 seconds</option>
+                <option value="45" selected>45 seconds</option>
+                <option value="60">60 seconds</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="sync-territory">Territory</label>
+              <select id="sync-territory">
+                <option value="worldwide">Worldwide</option>
+                <option value="north_america">North America</option>
+                <option value="eu_uk">EU + UK</option>
+                <option value="apac">Asia-Pacific</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="sync-term">License Term</label>
+              <select id="sync-term">
+                <option value="2">2 Years</option>
+                <option value="3" selected>3 Years</option>
+                <option value="5">5 Years</option>
+                <option value="10">10 Years</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label><input type="checkbox" id="sync-ai"> Request generative AI training rights</label>
+          </div>
+
+          <div class="quote-readout">
+            <div class="quote-top">
+              <span class="quote-label">Composition Sync Fee (100% ©)</span>
+              <span id="sync-total-usd" class="quote-price">$500</span>
+            </div>
+            <p id="sync-meta-line" class="quote-meta"></p>
+            <div id="sync-clause-box" class="quote-clause"></div>
+          </div>
+
+          <form id="local-sync-form" class="hold-box" novalidate>
+            <h3>Place Local 14-Day Demo Sync Hold</h3>
+            <div class="form-grid">
+              <div>
+                <label class="field-label" for="sync-entity">Production Entity</label>
+                <input id="sync-entity" type="text" placeholder="Salt & Signal Documentary LLC" maxlength="100">
+              </div>
+              <div>
+                <label class="field-label" for="sync-email">Sync Contact Email</label>
+                <input id="sync-email" type="email" placeholder="clearances@production.example" maxlength="120">
+              </div>
+            </div>
+            <p id="sync-hold-error" class="error-line" role="alert" hidden></p>
+            <button class="pill-cta" type="submit">
+              <span>Issue 14-Day Sync Hold</span>
+              <span class="cta-orb" aria-hidden="true">↗</span>
+            </button>
+            <div id="latest-sync-receipt" class="receipt-banner" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="bezel">
+        <div class="bezel-core">
+          <p class="section-kicker">Open Agentic Web Runtime · 2-Agent Network</p>
+          <h2 id="assistant-heading">Ask Cedar &amp; Wire Publishing Desk</h2>
+          <p class="assistant-note">Ask about split sheets, ISWC control percentages, commercial exclusions, or deterministic MFN sync quotes. Messages and page data go only to the LLM provider you select below; irreversible holds confirm first.</p>
+          <p id="assistant-status" role="status">Connecting Cedar &amp; Wire Publishing assistant…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div data-ns-slot="agents"></div>
+            </div>
+            <div data-ns-slot="settings"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

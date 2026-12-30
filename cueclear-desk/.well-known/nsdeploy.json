@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "cueclear_desk",
+      "front_man": "cueclear_supervisor",
+      "aliases": [
+        "cueclear_desk",
+        "cueclear_supervisor"
+      ],
+      "url": "cueclear_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
