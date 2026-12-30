@@ -2,6 +2,12 @@
 
 **CueClear** is a 3-origin Open Agentic Web application (WWAW MVP Profile 0.3) that lets independent filmmakers, podcasters, and game studios clear **Master Recording (`℗`)** and **Musical Composition (`©`)** sync rights directly across independent label and publisher websites — with **0% middleman fees**, **deterministic MFN & 100% split-sheet math**, **browser-local sealed budget caps (`sly_data`)**, **origin-isolated popup option holds**, and **Web Crypto ECDSA P-256 + SHA-256 verifiable E&O Clearance Packets**.
 
+## Live Production Deployment (3 Independent HTTPS Origins)
+
+- **Origin A — CueClear Desk (Hub):** https://codythf-cueclear-desk.netlify.app/
+- **Origin B — Harbor Tape Records (`℗` Master Rights):** https://codythf-harbortape.netlify.app/
+- **Origin C — Cedar & Wire Publishing (`©` Split-Sheet Desk):** https://codythf-cedarwire.netlify.app/
+
 ## Architecture (3 Independent Origins)
 
 | Origin | Site | Role | Network (2 Agents) |
